@@ -3,7 +3,10 @@ import { motion } from 'framer-motion';
 import { site, socialProfiles } from '../data/site';
 
 /** Alt menü sütunları — her sayfadan tüm hizmet ve bölge sayfalarına statik link. */
-const footerNav = [
+/** path: site içi rota (react-router Link). href: harici site (düz <a>). */
+type FooterLink = { label: string; path?: string; href?: string };
+
+const footerNav: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Hizmetler',
     links: [
@@ -51,7 +54,10 @@ const footerNav = [
    */
   {
     title: 'Kardeş Marka',
-    links: [{ label: 'Altındağ Garaj — Araç Kodlama', path: '/ankara-gizli-ozellik' }]
+    links: [
+      { label: 'Altındağ Garaj — Araç Kodlama', path: '/ankara-gizli-ozellik' },
+      { label: 'eniyiseofirması — SEO & GEO Stüdyosu', href: 'https://eniyiseofirmasi.com/' }
+    ]
   }
 ];
 
@@ -116,13 +122,22 @@ export function Footer() {
                 </h2>
                 <ul className="space-y-2.5">
                   {column.links.map((link) => (
-                    <li key={link.path}>
-                      <Link
-                        to={link.path}
-                        className="text-sm text-muted hover:text-text-primary transition-colors"
-                      >
-                        {link.label}
-                      </Link>
+                    <li key={link.path ?? link.href}>
+                      {link.href ? (
+                        <a
+                          href={link.href}
+                          className="text-sm text-muted hover:text-text-primary transition-colors"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          to={link.path!}
+                          className="text-sm text-muted hover:text-text-primary transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
