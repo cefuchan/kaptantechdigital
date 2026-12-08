@@ -41,7 +41,40 @@ const measures = [
   'Google İşletme Profili üzerinden gelen aramalar'
 ];
 
+/** Çalışmanın adımları — "sağlık turizmi SEO çalışması" aramalarının cevabı. */
+const steps: Array<[string, string]> = [
+  ['Mevcut durum analizi', 'Dil sürümleri, teknik hatalar, indekslenme, sayfa hızı ve rakip kliniklerin hangi tedavi ve ülke aramalarında göründüğü incelenir.'],
+  ['Pazar ve dil seçimi', 'Hangi ülkeden, hangi tedavi için talep geldiği verilerle belirlenir. Az sayıda dilde derin içerik, her dile yüzeysel çeviriden önce gelir.'],
+  ['Tedavi ve ülke sayfaları', 'Her tedavi için süreç, süre, iyileşme, konaklama ve transfer bilgisini içeren ayrı sayfa; öncelikli ülkeler için ayrı açılış sayfası hazırlanır.'],
+  ['Teknik kurulum', 'hreflang, kanonik adresler, yapılandırılmış veri (MedicalClinic, Physician, FAQPage) ve hız iyileştirmeleri tamamlanır.'],
+  ['Güven ve mevzuat', 'Hekim profilleri, yetki belgeleri, akreditasyonlar ve gerçek hasta süreçleri görünür hale getirilir; içerik dili sağlık reklam mevzuatına göre kontrol edilir.'],
+  ['Ölçüm ve geliştirme', 'Dil, ülke ve tedavi bazında form, WhatsApp ve telefon talepleri izlenir; bütçe hasta getiren sayfalara kaydırılır.']
+];
+
+/** Klinik sitesinde bulunması gerekenler — "sağlık turizmi web sitesi nasıl olmalı" sorgusu. */
+const siteChecklist = [
+  'Her dil için ayrı, insan eliyle yazılmış içerik ve görünür dil seçici',
+  'Tedavi başına ayrı sayfa ve tahmini süreç takvimi',
+  'Hekimlerin adı, uzmanlığı ve doğrulanabilir profilleri',
+  'Sağlık Bakanlığı yetki belgesi ve akreditasyonların görünür olması',
+  'WhatsApp, form ve telefonla dil bazlı hızlı iletişim',
+  'Konaklama, transfer ve ödeme sürecinin açık anlatımı',
+  'KVKK ve hasta verisi gizliliğine uygun form altyapısı'
+];
+
 const faqs: Array<[string, string]> = [
+  [
+    'Sağlık turizmi SEO fiyatları neye göre belirlenir?',
+    'Hedeflenen dil ve ülke sayısı, tedavi sayfası adedi, içerik üretiminin kimde olduğu, mevcut sitenin teknik durumu ve rekabet seviyesi fiyatı belirler. Mevcut durumu inceledikten sonra kapsamı ve aylık çalışma planını içeren net bir teklif hazırlıyoruz.'
+  ],
+  [
+    'Sağlık turizmi web sitesi nasıl olmalıdır?',
+    'Her dilde ayrı ve doğal yazılmış içerik, tedavi başına ayrı sayfalar, hekim ve belge bilgileri, hızlı iletişim kanalları ve doğru kurulmuş hreflang yapısı temel şartlardır. Uluslararası hasta, karar vermeden önce güven ve süreç bilgisi arar.'
+  ],
+  [
+    'Kliniğimiz yapay zekâ aramalarında (ChatGPT, Gemini, AI Overviews) nasıl önerilir?',
+    'Yapay zekâ motorları, tutarlı ve doğrulanabilir bilgiye sahip kaynakları tercih eder. Tedavi sayfalarında net cevap blokları, yapılandırılmış veri, hekim profilleri ve klinik hakkında farklı kaynaklarda tutarlı bilgiler bu görünürlüğü artırır. Bu çalışmayı GEO hizmetimiz kapsamında yürütüyoruz.'
+  ],
   [
     'Sağlık turizmi SEO çalışması ne kadar sürede sonuç verir?',
     'Teknik düzeltmelerin ve işletme profili optimizasyonunun etkisi genellikle birkaç hafta içinde görülür. Çok dilli içerik ve otorite çalışmalarının etkisi ise aylara yayılır; rekabetçi tedavi sorgularında anlamlı bir konum için altı ay ve üzeri düzenli çalışma gerekir.'
@@ -96,8 +129,8 @@ export default function SaglikTurizmiSeo() {
   return (
     <>
       <SEO
-        title="Sağlık Turizmi SEO ve Çok Dilli Dijital Pazarlama | KAPTAN"
-        description="Klinik ve hastaneler için sağlık turizmi SEO'su: çok dilli içerik stratejisi, hreflang mimarisi, tedavi bazlı sayfa yapısı ve ölçülebilir hasta adayı akışı."
+        title="Sağlık Turizmi SEO Hizmeti | Çok Dilli SEO ve AI Görünürlüğü | KAPTAN"
+        description="Klinik ve hastaneler için sağlık turizmi SEO çalışması: çok dilli içerik, hreflang, tedavi sayfaları, mevzuat uyumu ve yapay zekâ aramalarında görünürlük. Klinik analizi isteyin."
         url="/saglik-turizmi-seo"
         schema={schema}
       />
@@ -153,6 +186,63 @@ export default function SaglikTurizmiSeo() {
                 <p className="text-muted leading-relaxed">{text}</p>
               </article>
             ))}
+          </section>
+
+          <section id="surec" className="mt-24 max-w-4xl">
+            <p className="text-gold font-mono text-sm mb-4 uppercase tracking-wider">Süreç</p>
+            <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8">
+              Sağlık turizmi SEO çalışması adım adım
+            </h2>
+            <ol className="space-y-4">
+              {steps.map(([title, text], index) => (
+                <li key={title} className="bg-surface p-7 rounded-2xl border border-white/5 flex gap-5">
+                  <span className="text-gold font-mono text-sm pt-1">0{index + 1}</span>
+                  <div>
+                    <h3 className="text-xl font-display font-semibold mb-2">{title}</h3>
+                    <p className="text-muted leading-relaxed">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="web-sitesi" className="mt-24 max-w-4xl">
+            <p className="text-gold font-mono text-sm mb-4 uppercase tracking-wider">Klinik web sitesi</p>
+            <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8">
+              Sağlık turizmi web sitesinde olması gerekenler
+            </h2>
+            <ul className="space-y-3 text-muted text-lg leading-relaxed">
+              {siteChecklist.map((item) => (
+                <li key={item} className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-gold mr-3 shrink-0 mt-1" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="yapay-zeka" className="mt-24 max-w-4xl">
+            <p className="text-gold font-mono text-sm mb-4 uppercase tracking-wider">Yapay zekâ aramaları</p>
+            <h2 className="text-3xl md:text-4xl font-display font-semibold mb-8">
+              Hastalar artık klinik önerisini yapay zekâya da soruyor.
+            </h2>
+            <div className="space-y-5 text-muted text-lg leading-relaxed">
+              <p>
+                Yurt dışındaki bir hasta, tedavi seçeneklerini Google’ın yanında
+                ChatGPT, Gemini veya Perplexity’ye de danışıyor. Bu cevaplarda yer
+                almak için tedavi sayfalarının soruya doğrudan cevap veren
+                bölümler içermesi, hekim ve klinik bilgilerinin yapılandırılmış
+                veriyle işaretlenmesi ve klinik hakkındaki bilgilerin farklı
+                kaynaklarda tutarlı olması gerekir.
+              </p>
+              <p>
+                Sağlık turizmi SEO çalışmasını bu nedenle{' '}
+                <Link to="/hizmetler/geo" className="text-gold hover:text-white transition-colors">
+                  GEO (yapay zekâ aramaları optimizasyonu)
+                </Link>{' '}
+                ile birlikte kurguluyoruz.
+              </p>
+            </div>
           </section>
 
           <section className="mt-24 max-w-4xl">

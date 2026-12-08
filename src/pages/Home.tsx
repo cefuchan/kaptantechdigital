@@ -31,8 +31,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="KAPTAN | Ankara Dijital Büyüme Stüdyosu"
-        description="İşinizi şansa değil, rotayı bilen bir KAPTAN'a bırakın. Ankara'da SEO, GEO, web tasarım, Google & Meta reklam yönetimi ve video prodüksiyon."
+        title="Ankara Dijital Pazarlama Ajansı | SEO, Web Tasarım, Reklam | KAPTAN"
+        description="Ankara dijital pazarlama ajansı KAPTAN: SEO, GEO, web tasarım, Google & Meta reklam yönetimi ve video prodüksiyon. Hedefinizi anlatın, ücretsiz teklif alın."
         url="/"
         schema={homeSchema}
       />

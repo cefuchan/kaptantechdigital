@@ -39,8 +39,8 @@ export default function CaseStudies() {
   return (
     <>
       <SEO
-        title="Vaka Çalışmaları | KAPTAN — Ankara Dijital Büyüme Stüdyosu"
-        description="Veriye dayalı SEO, reklam ve web tasarım çalışmalarımızın müşteri hedeflerine nasıl ulaştığını ölçülebilir sonuçlarla inceleyin."
+        title="Vaka Çalışmaları: SEO, Reklam ve Web Projelerinden Sonuçlar | KAPTAN"
+        description="Ankara'daki markalar için yaptığımız SEO, reklam ve web tasarım projelerini inceleyin: başlangıç durumu, uygulanan adımlar ve ölçülen sonuçlar."
         url="/vaka-calismalari"
         schema={caseStudiesSchema}
       />

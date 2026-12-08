@@ -124,12 +124,12 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "kurumsal-web-tasarim-ankara-ajans",
-    title: "Ankara Kurumsal Web Tasarım, Yazılım ve Site Tasarımı",
+    title: "Kurumsal Web Sitesi Projesi: Başlangıçtan Yayına Kontrol Listesi",
     category: "Web",
     date: "26 Ağustos 2026",
     datePublished: "2026-08-26",
     readTime: "2 dk okuma",
-    excerpt: "Ankara web tasarım firmaları arasında öne çıkan çözümlerimizle web sitesi tasarımı, internet sitesi tasarımı ve ankara web yazılım hizmetleri.",
+    excerpt: "Kurumsal web sitesi projesine başlamadan önce cevaplanması gereken sorular, sonradan eklenemeyen teknik temel ve yayından sonra ölçülmesi gerekenler.",
     // 329 kelime — indekslenmeye yetmiyor, konuyu güçlü kardeş sayfa karşılıyor
     index: false
   },

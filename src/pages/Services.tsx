@@ -82,7 +82,7 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Hizmetlerimiz | KAPTAN — Ankara Dijital Büyüme Stüdyosu"
+        title="Hizmetler: SEO, GEO, Web Tasarım, Reklam ve Video | KAPTAN Ankara"
         description="SEO, GEO, Web Tasarım, Reklam Yönetimi ve Video Prodüksiyon hizmetleriyle işinizi şansa değil rotaya bırakın."
         url="/hizmetler"
         schema={schema}

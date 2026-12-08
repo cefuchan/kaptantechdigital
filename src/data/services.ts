@@ -14,6 +14,8 @@ export interface ServiceFaq {
 
 export interface ServiceEntry {
   title: string;
+  /** Arama sonucunda görünecek başlık. Verilmezse "<title> | KAPTAN" kullanılır. */
+  seoTitle?: string;
   slogan: string;
   description: string;
   details?: string[];
@@ -51,6 +53,7 @@ export const serviceData: Record<string, ServiceEntry> = {
   },
   "geo": {
     title: "GEO / Yapay Zekâ Aramaları",
+    seoTitle: "GEO Hizmeti: Yapay Zekâ Aramalarında Görünürlük (LLM SEO) | KAPTAN",
     slogan: "Geleceğin Arama Alışkanlıklarına Hazırlanın",
     description: "Kullanıcılar artık sadece Google'da aramıyor, yapay zekâ asistanlarına danışıyor. Markanızın ChatGPT, Gemini, Perplexity gibi platformlarda referans gösterilmesini sağlıyoruz.",
     details: [

@@ -71,7 +71,8 @@ try {
 
   const body = routes
     .map((route) => {
-      const loc = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
+      // Cloudflare Pages sayfaları /yol/ adresinde sunar; kanonik ile aynı biçim.
+      const loc = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path.replace(/\/+$/, '')}/`;
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,

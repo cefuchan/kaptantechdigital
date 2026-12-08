@@ -51,7 +51,7 @@ export default function ServiceDetail() {
   return (
     <>
       <SEO
-        title={`${service.title} | KAPTAN`}
+        title={service.seoTitle ?? `${service.title} | KAPTAN`}
         description={service.description}
         url={servicePath}
         schema={structuredData}

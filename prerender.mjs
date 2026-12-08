@@ -102,6 +102,22 @@ function splitHoistedHead(html) {
   return { head: head.join('\n    '), body: rest };
 }
 
+/**
+ * Statik HTML'deki iç linkleri kanonik biçime (/yol/) çevirir.
+ *
+ * Cloudflare Pages /yol adresini 308 ile /yol/ adresine yönlendirdiği için
+ * eğik çizgisiz her iç link botlara fazladan bir yönlendirme adımı ekliyordu.
+ * Yalnızca bilinen rotalar değiştirilir; dosyalar, /is/*, /talep/* gibi
+ * fonksiyon adresleri ve ?/# ekleri olduğu gibi korunur.
+ */
+function withTrailingSlashLinks(html, knownPaths) {
+  return html.replace(/\shref="(\/[^"?#]*?)([?#][^"]*)?"/g, (full, path, suffix = '') => {
+    if (path === '/' || path.endsWith('/')) return full;
+    if (!knownPaths.has(path)) return full;
+    return ` href="${path}/${suffix}"`;
+  });
+}
+
 function outputPath(route) {
   const clean = route === '/' ? '/index.html' : `${route.replace(/\/+$/, '')}/index.html`;
   return join(DIST, clean);
@@ -123,12 +139,13 @@ async function renderPage(url) {
 }
 
 const routes = allRoutes();
+const knownPaths = new Set(routes.map((route) => route.path.replace(/\/+$/, '') || '/'));
 const results = [];
 let failed = 0;
 
 for (const route of routes) {
   try {
-    const page = await renderPage(route.path);
+    const page = withTrailingSlashLinks(await renderPage(route.path), knownPaths);
     const target = outputPath(route.path);
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, page, 'utf8');

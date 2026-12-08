@@ -98,10 +98,31 @@ export const site = {
   imageHeight: 630
 };
 
+/**
+ * Sayfa yolunun kanonik biçimi: sonu her zaman "/" ile biter.
+ *
+ * Neden: Cloudflare Pages, ön render edilen dist/<yol>/index.html dosyasını
+ * yalnızca /<yol>/ adresinde 200 ile sunar; /<yol> adresini 308 ile /<yol>/
+ * adresine yönlendirir. Kanonik etiket eğik çizgisiz sürümü gösterdiğinde
+ * Google iki sürümü ayrı sayfa sayıyordu (Search Console'da her sayfa iki kez
+ * görünüyordu). Kanonik, site haritası ve iç linkler artık sunucunun 200
+ * döndürdüğü sürümü kullanır.
+ *
+ * Dosyalar (/og-image.png gibi uzantılı yollar) ve ?/# içeren adresler
+ * olduğu gibi bırakılır.
+ */
+export function canonicalPath(path = '/'): string {
+  const cut = path.search(/[?#]/);
+  const pathname = cut === -1 ? path : path.slice(0, cut);
+  const suffix = cut === -1 ? '' : path.slice(cut);
+  const normalized = `/${pathname}`.replace(/\/{2,}/g, '/');
+  if (normalized === '/') return `/${suffix}`;
+  if (/\.[a-z0-9]{2,5}$/i.test(normalized)) return `${normalized}${suffix}`;
+  return `${normalized.replace(/\/+$/, '')}/${suffix}`;
+}
+
 /** Göreli yolu her zaman mutlak ve tekrarsız bir kanonik URL'e çevirir. */
 export function absoluteUrl(path = '/'): string {
   if (/^https?:\/\//i.test(path)) return path;
-  const normalized = `/${path}`.replace(/\/{2,}/g, '/');
-  const withoutTrailingSlash = normalized.length > 1 ? normalized.replace(/\/+$/, '') : '/';
-  return `${SITE_URL}${withoutTrailingSlash}`;
+  return `${SITE_URL}${canonicalPath(path)}`;
 }

@@ -40,8 +40,8 @@ const schema = graph(
 export default function AnkaraSeo() {
   return <>
     <SEO
-      title="Ankara SEO Hizmeti | Teknik, Yerel ve İçerik SEO | KAPTAN"
-      description="Ankara SEO hizmetiyle teknik altyapınızı, yerel görünürlüğünüzü ve organik müşteri edinme kanalınızı güçlendirin."
+      title="Ankara SEO Uzmanı ve SEO Hizmeti | Teknik, Yerel, İçerik | KAPTAN"
+      description="Ankara SEO uzmanı desteğiyle teknik SEO, yerel SEO ve içerik çalışması. Google'da ve yapay zekâ aramalarında görünürlüğünüzü ölçülebilir şekilde artırın."
       url="/ankara-seo"
       schema={schema}
     />
