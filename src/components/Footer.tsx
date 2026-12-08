@@ -41,10 +41,17 @@ const footerNav = [
     links: [
       { label: 'KaloHeal', path: '/kaloheal' },
       { label: 'İş Ver — Ücretsiz Teklif Al', path: '/is-talebi' },
-      { label: 'Hizmet Veren Ağı', path: '/hizmet-veren' },
-      { label: 'Altındağ Garaj', path: '/ankara-gizli-ozellik' },
-      { label: 'Batarya SoH Testi', path: '/ankara-gizli-ozellik/ev-batarya-soh' }
+      { label: 'Hizmet Veren Ağı', path: '/hizmet-veren' }
     ]
+  },
+  /**
+   * Altındağ Garaj ajans hizmeti değil, ayrı bir marka (araç kodlama ve
+   * batarya testi). Ajansın "Ürünler & Araçlar" listesinden çıkarıldı; ajans
+   * sayfalarının konu odağını dağıtmadan tek bir bağlantıyla erişilebilir kalır.
+   */
+  {
+    title: 'Kardeş Marka',
+    links: [{ label: 'Altındağ Garaj — Araç Kodlama', path: '/ankara-gizli-ozellik' }]
   }
 ];
 
@@ -100,7 +107,7 @@ export function Footer() {
           */}
           <nav
             aria-label="Alt menü"
-            className="w-full grid grid-cols-2 md:grid-cols-4 gap-8 text-left border-t border-white/10 pt-12 mb-16"
+            className="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-left border-t border-white/10 pt-12 mb-16"
           >
             {footerNav.map((column) => (
               <div key={column.title}>
