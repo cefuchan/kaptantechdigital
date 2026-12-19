@@ -85,7 +85,7 @@ export default function BlogPost() {
   return (
     <>
       <SEO
-        title={`${post.title} | KAPTAN Blog`}
+        title={post.seoTitle ?? `${post.title} | KAPTAN Blog`}
         description={post.excerpt}
         url={path}
         type="article"
@@ -140,6 +140,8 @@ export default function BlogPost() {
             ) : (
               <div dangerouslySetInnerHTML={{ __html: content }} />
             )}
+
+            {post.serviceNote && <div dangerouslySetInnerHTML={{ __html: post.serviceNote }} />}
 
             <hr className="my-12 border-white/10" />
 

@@ -26,6 +26,12 @@ export interface BlogPostMeta {
    * İçerik genişletilirse bu satır silinerek yazı indekse geri alınır.
    */
   index?: boolean;
+  /** <title> etiketi (marka eki dahil, <=60 karakter). Yoksa "<title> | KAPTAN Blog" kullanılır. */
+  seoTitle?: string;
+  /** Gövdenin sonunda gösterilen, ilgili hizmet sayfasına bağlam içi bağlantı paragrafı (HTML). */
+  serviceNote?: string;
+  /** İlgili yazılar: yalnızca indekse açık yazıların slug'ları. Verilmezse kategoriye göre seçilir. */
+  related?: string[];
 }
 
 export const blogPosts: BlogPostMeta[] = [
@@ -42,6 +48,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "llm-seo-yapay-zeka-aramalarinda-marka-tavsiyesi",
+    seoTitle: "LLM SEO: ChatGPT ve Gemini'de Marka Tavsiyesi | KAPTAN",
+    serviceNote: "<p>Model yanıtlarında markanızın doğru anlaşılması için hizmet açıklamalarının, kaynakların ve teknik erişimin birlikte ele alınması gerekir. Uygulama kapsamını <a href=\"/hizmetler/geo\">LLM aramaları için GEO danışmanlığı</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["yapay-zeka-aramalarinda-marka-gorunurlugu", "ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar"],
     title: "LLM SEO: ChatGPT, Gemini ve Perplexity'de Markanızı Tavsiye Ettirmenin Yolları",
     category: "GEO",
     date: "27 Ağustos 2026",
@@ -106,6 +115,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "yapay-zeka-aramalarinda-marka-gorunurlugu",
+    seoTitle: "Yapay Zekâ Aramalarında Marka Görünürlüğü | KAPTAN",
+    serviceNote: "<p>Görünürlüğü tek bir yanıtla değerlendirmek yerine soru setini ve kaynak kayıtlarını düzenli tutun. Bu ölçümün içerik ve teknik çalışmalarla nasıl birleştirildiğini <a href=\"/hizmetler/geo\">yapay zekâ aramalarında görünürlük danışmanlığı</a> kapsamında açıklıyoruz.</p>",
+    related: ["llm-seo-yapay-zeka-aramalarinda-marka-tavsiyesi", "ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar"],
     title: "Yapay zekâ tabanlı aramalarda (ChatGPT, Gemini) marka görünürlüğü",
     category: "GEO",
     date: "26 Ağustos 2026",
@@ -115,6 +127,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-dijital-pazarlama-egitimi-ve-kursu",
+    seoTitle: "Dijital Pazarlama Eğitimi ve Kursu Seçimi (Ankara) | KAPTAN",
+    serviceNote: "<p>Bir kursu karşılaştırırken yalnızca sertifika adına değil, uygulama ödevlerine ve eğitmenin geri bildirimine bakın. Ekibinizin dışarıdan desteğe ihtiyacı varsa <a href=\"/hizmetler/seo\">SEO danışmanlığında çalışma kapsamı</a> üzerinden görev ve teslimleri ayrıca değerlendirebilirsiniz.</p>",
+    related: ["ankara-dijital-ajans-ve-buyume-studyolari-video-produksiyon-seo-ve-web-gelistirme-ile-kurumsal-olceklenme-rehberi"],
     title: "Ankara Dijital Pazarlama Eğitimi ve Sertifikalı Kursları",
     category: "Eğitim",
     date: "26 Ağustos 2026",
@@ -201,6 +216,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-saglik-turizmi-seo-hizmetleri",
+    seoTitle: "Sağlık Turizmi SEO Stratejileri: Ankara Rehberi | KAPTAN",
+    serviceNote: "<p>Hedef ülke, dil ve klinik hizmetleri aynı sayfa planında eşleştirilmelidir. Teknik yapı ve içerik inceleme sorumluluklarını <a href=\"/saglik-turizmi-seo\">sağlık turizmi SEO danışmanlığı</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar"],
     title: "Ankara Sağlık Turizmi SEO Stratejileri ile Hasta Çekin",
     category: "SEO",
     date: "26 Ağustos 2026",
@@ -232,6 +250,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-seo-firmalari-ile-dijitalde-zirveye-giden-yol",
+    seoTitle: "Ankara SEO Firmaları: 2026 Strateji Rehberi | KAPTAN",
+    serviceNote: "<p>Ajans tekliflerini karşılaştırırken teknik denetim, içerik, yerel görünürlük ve ölçüm sorumluluklarının ayrı açıklanmasını isteyin. Bu kalemlerin nasıl birlikte planlandığını <a href=\"/ankara-seo\">Ankara SEO ajansı hizmet kapsamı</a> sayfamızda görebilirsiniz.</p>",
+    related: ["ankara-seo-firmalari-ve-web-tasarim-rehberi-2026-dijital-buyume-ve-seo-fiyatlari", "ankara-seo-calismalari-dijital-buyume-ve-arama-motoru-optimizasyonu-kapsamli-baskent-rehberi"],
     title: "Ankara SEO Firmaları ile Dijitalde Zirveye Giden Yol",
     category: "SEO",
     date: "23 Temmuz 2026",
@@ -241,6 +262,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-siteler-mobilya-ve-imalat-sektorune-ozel-dijital-rehber",
+    seoTitle: "Siteler Mobilya ve İmalat İçin Dijital Rehber | KAPTAN",
+    serviceNote: "<p>Mobilya ve imalat sitelerinde ürün bilgisi, katalog ve teklif akışı birlikte tasarlanmalıdır. Bu yapıyı kurmak için <a href=\"/ankara-web-tasarim\">mobilya ve imalat işletmeleri için Ankara web tasarım</a> kapsamını inceleyebilirsiniz.</p>",
+    related: ["ostim-ve-ivedik-osb-firmalari-icin-ankara-web-tasarim-ve-seo-rehberi-sanayide-b2b-dijital-pazarlama", "ankara-web-site-fiyatlari-2026-kurumsal-e-ticaret-ve-ozel-yazilim-maliyetleri"],
     title: "Ankara Siteler Mobilya ve İmalat Sektörüne Özel Dijital Rehber",
     category: "Web & SEO",
     date: "23 Temmuz 2026",
@@ -250,6 +274,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar",
+    seoTitle: "Ankara SEO Firmalarının 10 Teknik Kuralı | KAPTAN",
+    serviceNote: "<p>Teknik kontrol listesinin uygulanması, yalnızca rapor üretmekten farklı sorumluluklar içerir. Denetim ve uygulama işlerinin nasıl ayrıldığını <a href=\"/ankara-seo\">Ankara SEO çalışmalarının teknik kapsamı</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["ankara-seo-calismalari-dijital-buyume-ve-arama-motoru-optimizasyonu-kapsamli-baskent-rehberi", "ankara-seo-firmalari-ve-web-tasarim-rehberi-2026-dijital-buyume-ve-seo-fiyatlari"],
     title: "Ankara SEO Firmalarının En Çok Dikkat Ettiği 10 Teknik Kural",
     category: "SEO",
     date: "23 Temmuz 2026",
@@ -270,6 +297,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-seo-firmalari-ve-web-tasarim-rehberi-2026-dijital-buyume-ve-seo-fiyatlari",
+    seoTitle: "Ankara SEO Firmaları ve SEO Fiyatları 2026 Rehberi | KAPTAN",
+    serviceNote: "<p>Ajansları değerlendirirken aynı teslim ve sorumluluk listesini kullanın. Bu rehberdeki kriterlerle karşılaştırmak üzere <a href=\"/ankara-seo\">Ankara SEO hizmet kapsamımız</a> sayfasına göz atabilirsiniz.</p>",
+    related: ["ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar", "ankara-seo-calismalari-dijital-buyume-ve-arama-motoru-optimizasyonu-kapsamli-baskent-rehberi"],
     title: "Ankara SEO Firmaları ve Web Tasarım Rehberi: 2026 Dijital Büyüme ve SEO Fiyatları",
     category: "SEO",
     date: "23 Temmuz 2026",
@@ -279,6 +309,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ostim-ve-ivedik-osb-firmalari-icin-ankara-web-tasarim-ve-seo-rehberi-sanayide-b2b-dijital-pazarlama",
+    seoTitle: "OSTİM ve İvedik OSB İçin Web Tasarım ve SEO | KAPTAN",
+    serviceNote: "<p>Teknik ürün sayfaları, kataloglar ve teklif formları aynı satın alma sürecini desteklemelidir. Bu yapının tasarım ve geliştirme kapsamını <a href=\"/ankara-web-tasarim\">sanayi ve B2B işletmeleri için Ankara web tasarım</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["ankara-siteler-mobilya-ve-imalat-sektorune-ozel-dijital-rehber", "ankara-web-site-fiyatlari-2026-kurumsal-e-ticaret-ve-ozel-yazilim-maliyetleri"],
     title: "OSTİM ve İvedik OSB Firmaları İçin Ankara Web Tasarım ve SEO Rehberi: Sanayide B2B Dijital Pazarlama",
     category: "B2B",
     date: "23 Temmuz 2026",
@@ -288,6 +321,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-kurumsal-hizmet-sektoru-icin-web-tasarim-ve-seo-rehberi-cankaya-ve-kizilay-b2b-hizmet-odakli-dijital-buyume",
+    seoTitle: "Çankaya-Kızılay Hizmet Firmaları İçin Web ve SEO | KAPTAN",
+    serviceNote: "<p>Hizmet firmaları için sitenin uzmanlığı açıklaması ve görüşme talebini kolaylaştırması gerekir. Tasarım ve form kapsamını <a href=\"/ankara-web-tasarim\">hizmet firmaları için Ankara web tasarım</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["ankara-web-site-fiyatlari-2026-kurumsal-e-ticaret-ve-ozel-yazilim-maliyetleri", "ankara-seo-calismalari-dijital-buyume-ve-arama-motoru-optimizasyonu-kapsamli-baskent-rehberi"],
     title: "Ankara Kurumsal Hizmet Sektörü İçin Web Tasarım ve SEO Rehberi: Çankaya ve Kızılay B2B & Hizmet Odaklı Dijital Büyüme",
     category: "Kurumsal",
     date: "23 Temmuz 2026",
@@ -297,6 +333,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-e-ticaret-ve-perakende-sektoru-icin-web-tasarim-ve-seo-rehberi-2026-e-ticaret-fiyatlari-ve-dijital-satis",
+    seoTitle: "Ankara E-Ticaret İçin Web Tasarım ve SEO 2026 | KAPTAN",
+    serviceNote: "<p>E-ticaret projesinde kategori, ürün ve ödeme akışını tek kapsamda planlayın. Tasarım, geliştirme ve ölçüm sorumlulukları için <a href=\"/hizmetler/web-tasarim\">e-ticaret sitesi tasarım ve geliştirme</a> sayfamızı inceleyebilirsiniz.</p>",
+    related: ["ankara-web-site-fiyatlari-2026-kurumsal-e-ticaret-ve-ozel-yazilim-maliyetleri", "ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar"],
     title: "Ankara E-Ticaret ve Perakende Sektörü İçin Web Tasarım ve SEO Rehberi: 2026 E-Ticaret Fiyatları ve Dijital Satış",
     category: "E-Ticaret",
     date: "23 Temmuz 2026",
@@ -306,6 +345,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-seo-calismalari-dijital-buyume-ve-arama-motoru-optimizasyonu-kapsamli-baskent-rehberi",
+    seoTitle: "Ankara SEO Çalışmaları: Kapsamlı Başkent Rehberi | KAPTAN",
+    serviceNote: "<p>SEO çalışmalarını görev, sorumlu ve doğrulama ölçütüyle planlayın. Bu uygulama adımlarının hizmete nasıl dönüştüğünü <a href=\"/ankara-seo\">Ankara SEO çalışmaları ve uygulama süreci</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["ankara-seo-firmalarinin-en-cok-dikkat-ettigi-kurallar", "ankara-seo-firmalari-ve-web-tasarim-rehberi-2026-dijital-buyume-ve-seo-fiyatlari"],
     title: "Ankara SEO Çalışmaları, Dijital Büyüme ve Arama Motoru Optimizasyonu: Kapsamlı Başkent Rehberi",
     category: "SEO",
     date: "23 Temmuz 2026",
@@ -315,6 +357,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-web-site-fiyatlari-2026-kurumsal-e-ticaret-ve-ozel-yazilim-maliyetleri",
+    seoTitle: "Ankara Web Site Fiyatları 2026: Maliyet Kalemleri | KAPTAN",
+    serviceNote: "<p>Teklifleri karşılaştırabilmek için içerik, tasarım, geliştirme ve bakım kalemlerinin aynı kapsamda olması gerekir. Hizmette hangi teslimlerin değerlendirildiğini <a href=\"/ankara-web-tasarim\">Ankara web tasarım teklif kapsamı</a> sayfamızda inceleyebilirsiniz.</p>",
+    related: ["ankara-kurumsal-hizmet-sektoru-icin-web-tasarim-ve-seo-rehberi-cankaya-ve-kizilay-b2b-hizmet-odakli-dijital-buyume", "ankara-e-ticaret-ve-perakende-sektoru-icin-web-tasarim-ve-seo-rehberi-2026-e-ticaret-fiyatlari-ve-dijital-satis"],
     title: "Ankara Web Site Fiyatları 2026: Kurumsal, E-Ticaret ve Özel Yazılım Maliyetleri",
     category: "Web",
     date: "23 Temmuz 2026",
@@ -324,6 +369,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-dijital-ajans-ve-buyume-studyolari-video-produksiyon-seo-ve-web-gelistirme-ile-kurumsal-olceklenme-rehberi",
+    seoTitle: "Ankara Dijital Ajans ve Büyüme Stüdyoları Rehberi | KAPTAN",
+    serviceNote: "<p>Medya bütçesi, reklam yönetimi ve dönüşüm ölçümü ayrı sorumluluklar olarak yazılmalıdır. Kanallar arası çalışma planı için <a href=\"/hizmetler/reklam\">reklam yönetimi ve ölçüm kapsamı</a> sayfamızı inceleyebilirsiniz.</p>",
+    related: ["ankara-dijital-buyume-ve-web-yazilim-stratejileri-kapsamli-kurumsal-donusum-ve-seo-rehberi", "ankara-web-site-fiyatlari-2026-kurumsal-e-ticaret-ve-ozel-yazilim-maliyetleri"],
     title: "Ankara Dijital Ajans ve Büyüme Stüdyoları: Video Prodüksiyon, SEO ve Web Geliştirme ile Kurumsal Ölçeklenme Rehberi",
     category: "Dijital Büyüme",
     date: "23 Temmuz 2026",
@@ -333,6 +381,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     slug: "ankara-dijital-buyume-ve-web-yazilim-stratejileri-kapsamli-kurumsal-donusum-ve-seo-rehberi",
+    seoTitle: "Ankara Dijital Büyüme ve Web Yazılım Stratejisi | KAPTAN",
+    serviceNote: "<p>Yazılım yatırımını önce çözülecek iş akışı ve doğrulanacak çıktıyla tanımlayın. Uygulama ve teslim sorumlulukları için <a href=\"/hizmetler/web-tasarim\">web tasarım ve geliştirme kapsamı</a> sayfamızı inceleyebilirsiniz.</p>",
+    related: ["ostim-ve-ivedik-osb-firmalari-icin-ankara-web-tasarim-ve-seo-rehberi-sanayide-b2b-dijital-pazarlama", "ankara-dijital-ajans-ve-buyume-studyolari-video-produksiyon-seo-ve-web-gelistirme-ile-kurumsal-olceklenme-rehberi"],
     title: "Ankara Dijital Büyüme ve Web Yazılım Stratejileri: Kapsamlı Kurumsal Dönüşüm ve SEO Rehberi",
     category: "Dijital Büyüme",
     date: "23 Temmuz 2026",
@@ -398,14 +449,19 @@ export function findBlogPost(slug?: string): BlogPostMeta | undefined {
 /** Aynı kategorideki diğer yazılar; yoksa en yeni yazılarla tamamlanır. */
 export function relatedBlogPosts(slug: string, limit = 3): BlogPostMeta[] {
   const current = findBlogPost(slug);
-  if (!current) return blogPostsByDate.slice(0, limit);
+  // Yalnızca indekse açık yazılar önerilir; noindex yazılara iç link vermeyin.
+  const pool = blogPostsByDate.filter((post) => post.slug !== slug && isBlogPostIndexable(post));
+  if (!current) return pool.slice(0, limit);
 
-  const sameCategory = blogPostsByDate.filter(
-    (post) => post.slug !== slug && post.category === current.category
-  );
-  const others = blogPostsByDate.filter(
-    (post) => post.slug !== slug && post.category !== current.category
-  );
+  if (current.related?.length) {
+    const curated = current.related
+      .map((s) => pool.find((post) => post.slug === s))
+      .filter((post): post is BlogPostMeta => Boolean(post));
+    if (curated.length) return curated.slice(0, limit);
+  }
+
+  const sameCategory = pool.filter((post) => post.category === current.category);
+  const others = pool.filter((post) => post.category !== current.category);
   return [...sameCategory, ...others].slice(0, limit);
 }
 
